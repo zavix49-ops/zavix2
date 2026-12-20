@@ -1,5 +1,729 @@
 <!doctype html>
+<html lang="en"><!doctype html>
 <html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZAVIX — Luxury Eau de Parfum</title>
+  <link href="https://db.onlinewebfonts.com/c/95cecf452d3208890088a5b4c19c7ecf?family=Helvetica+Neue+ME" rel="stylesheet" />
+  <style>
+    :root { --dark: #1D3045; --ink: #1e3778; --bg: #142231; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; overflow-x: hidden;
+      font-family: 'Helvetica Neue ME', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--bg); color: #fff;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 60;
+      padding: calc(14px + env(safe-area-inset-top)) 20px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      color: var(--dark); background: #ebf2f8;
+      border-bottom: 1px solid rgba(29,48,69,.12);
+    }
+    header a, header button {
+      background: none; border: 0; color: inherit; cursor: pointer; white-space: nowrap;
+      text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 700; text-decoration: none;
+      padding: 6px 2px;
+    }
+    .nav-left { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+
+    .hero-section {
+      position: relative;
+      background: #cfdbe6 url('1000436276.jpg') center/cover no-repeat;
+      padding: 64px 22px 56px;
+      color: var(--ink);
+    }
+    .hero-editorial { max-width: 820px; position: relative; z-index: 2; }
+    .hero-display {
+      margin: 0;
+      font-size: clamp(2.1rem, 8.2vw, 5.2rem);
+      font-weight: 500; line-height: 1.04; letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    .hero-kicker {
+      margin-top: 16px;
+      font-size: clamp(11px, 3vw, 15px);
+      letter-spacing: .26em; text-transform: uppercase;
+      color: rgba(30, 55, 120, .88); font-weight: 600;
+    }
+    .hero-actions {
+      margin-top: 24px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    }
+
+    .collections-section {
+      background: #e6eef5;
+      color: var(--dark);
+      padding: 40px 18px 48px;
+    }
+    .collections-inner { max-width: 1120px; margin: 0 auto; }
+    .collection-heading {
+      margin: 28px 0 14px;
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--ink);
+    }
+    .stages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .stage {
+      display: grid; grid-template-columns: 1fr; align-items: center; gap: 16px;
+      background: #fff;
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(29,48,69,.12);
+    }
+    .stage-copy { color: var(--dark); width: 100%; }
+    .stage-tag { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; opacity: .75; }
+    .stage-title { font-size: clamp(1.85rem, 7vw, 3.2rem); font-weight: 300; text-transform: uppercase; margin: 6px 0 10px; line-height: 1.05; }
+    .stage-desc { font-size: 14px; line-height: 1.55; opacity: .92; margin: 0 0 12px; }
+    .stage-price { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+    .stage-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn-primary, .btn-ghost {
+      border: 0; border-radius: 999px; padding: 12px 20px; font-size: 11px;
+      letter-spacing: .2em; text-transform: uppercase; font-weight: 700; cursor: pointer;
+      min-height: 42px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1px solid rgba(30,55,120,.25); }
+
+    .bottle-frame {
+      justify-self: center; width: min(260px, 68vw); aspect-ratio: 4/5;
+      border-radius: 18px; overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(29,48,69,.1);
+      position: relative;
+    }
+    .bottle-frame img { width: 100%; height: 100%; object-fit: contain; padding: 12px; background: #fff; display: block; }
+    .bottle-badge {
+      position: absolute; bottom: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 12px; border-radius: 12px;
+      background: #142231; color: #fff; font-size: 11px; letter-spacing: .1em;
+    }
+
+    .more-scents-section {
+      direction: rtl;
+      text-align: right;
+      background: #eef4f9;
+      color: var(--dark);
+      padding: 64px 20px calc(84px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(29,48,69,.14);
+    }
+    .more-scents-inner { max-width: 1120px; margin: 0 auto; }
+    .section-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;
+      margin-bottom: 24px;
+    }
+    .section-kicker {
+      font-size: 12px; letter-spacing: .04em;
+      color: var(--ink); font-weight: 700; margin-bottom: 6px;
+    }
+    .section-title { margin: 0; font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 700; }
+
+    .mix-box {
+      background: #fff;
+      border: 1px solid rgba(29,48,69,.15);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 26px;
+    }
+    .mix-title { margin: 0 0 6px; font-size: 20px; font-weight: 700; color: var(--ink); }
+    .mix-sub { margin: 0 0 16px; font-size: 13px; opacity: .78; }
+    .mix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .mix-field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--dark); }
+    .mix-field select, .mix-field input {
+      width: 100%;
+      background: #f5f8fb;
+      color: var(--dark);
+      border: 1px solid rgba(29,48,69,.22);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      margin: 0;
+      font-family: inherit;
+    }
+    .mix-btn {
+      background: var(--ink); color: #fff; border: 0; border-radius: 999px;
+      padding: 12px 22px; font-size: 13px; font-weight: 700; cursor: pointer;
+      min-height: 44px; width: 100%;
+    }
+    .mix-hint { font-size: 12px; color: #9b1c1c; margin-top: 10px; min-height: 18px; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .filter-chip {
+      border: 1px solid rgba(29,48,69,.22); background: #fff; color: var(--dark);
+      padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .filter-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .catalog-search {
+      width: min(440px, 100%);
+      background: #fff; color: var(--dark); border: 1px solid rgba(29,48,69,.22);
+      border-radius: 999px; padding: 11px 18px; font-size: 14px; margin-bottom: 18px;
+      outline: none; font-family: inherit;
+    }
+    .scents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 14px; }
+    .scent-card {
+      background: #fff; border: 1px solid rgba(29,48,69,.12); border-radius: 20px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .scent-group { font-size: 11px; color: var(--ink); font-weight: 700; }
+    .scent-name { margin: 4px 0; font-size: 18px; font-weight: 700; color: var(--dark); }
+    .scent-sub { font-size: 12px; opacity: .75; }
+    .scent-foot { display: flex; justify-content: flex-end; align-items: center; padding-top: 6px; }
+    .scent-add {
+      background: var(--ink); color: #fff; border: 0; border-radius: 999px;
+      padding: 10px 22px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    @media (min-width: 901px) {
+      header { padding: 20px 44px; }
+      header a, header button { font-size: 12px; letter-spacing: .18em; }
+      .nav-left { gap: 24px; }
+      .hero-section { padding: 92px 7% 76px; }
+      .hero-kicker { margin-top: 22px; letter-spacing: .34em; }
+      .hero-actions { margin-top: 30px; gap: 12px; }
+      .collections-section { padding: 48px 7% 64px; }
+      .stages-grid { grid-template-columns: repeat(2, 1fr); }
+      .stage { grid-template-columns: 1.15fr .85fr; gap: 24px; padding: 22px; }
+      .bottle-frame { width: min(240px, 22vw); }
+      .more-scents-section { padding: 76px 7% 96px; }
+    }
+
+    .drawer {
+      position: fixed; inset: 0; z-index: 100; background: rgba(10,18,28,.82);
+      display: none; justify-content: flex-end;
+      overscroll-behavior: contain;
+    }
+    .drawer.open { display: flex; }
+    .drawer-panel {
+      width: min(520px, 100vw); height: 100dvh; overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg); padding: 24px 22px calc(28px + env(safe-area-inset-bottom));
+      border-left: 1px solid rgba(255,255,255,.18);
+    }
+    .vf-box { background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.16); padding: 14px; margin: 14px 0; }
+    .line { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 14px; gap: 10px; }
+    .qty { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .qty button { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.35); background: none; color: #fff; cursor: pointer; }
+    input, textarea, select {
+      width: 100%; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.25);
+      color: #fff; padding: 12px 14px; margin-bottom: 12px; font-family: inherit; font-size: 16px;
+      border-radius: 8px;
+    }
+    .submit-btn {
+      width: 100%; background: #fff; color: var(--bg); border: 0; padding: 15px;
+      font-size: 12px; letter-spacing: .24em; text-transform: uppercase; font-weight: 700; cursor: pointer;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-left">
+      <a href="#top">ZAVIX</a>
+      <button type="button" onclick="openDrawer()">SHOP</button>
+      <a href="#menSection">MEN ↓</a>
+      <a href="#womenSection">WOMEN ↓</a>
+      <a href="#moreScentsSection">MORE SCENTS ↓</a>
+    </div>
+    <button type="button" id="bagBtn" onclick="openDrawer()">0 BAG</button>
+  </header>
+
+  <section class="hero-section" id="top">
+    <div class="hero-editorial">
+      <h1 class="hero-display">
+        CRAFTING<br />
+        SIGNATURE SCENTS<br />
+        FOR A LASTING TRAIL
+      </h1>
+      <div class="hero-kicker">ZAVIX LUXURY EAU DE PARFUM · عطور فاخرة بحضور يثبت طول اليوم</div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#menSection">Men Collection ↓</a>
+        <a class="btn-ghost" href="#womenSection">Women Collection ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="collections-section">
+    <div class="collections-inner">
+      <h2 class="collection-heading" id="menSection">Men Collection</h2>
+      <div class="stages-grid">
+        <article class="stage" id="stage0">
+          <div class="stage-copy">
+            <div class="stage-tag">Men's Eau de Parfum · 50 ml</div>
+            <h3 class="stage-title">ZAVIX ZX</h3>
+            <p class="stage-desc">Intense, long-lasting projection with a commanding trail that fills the room for hours.</p>
+            <div class="stage-price">350 EGP</div>
+            <div class="stage-actions">
+              <button type="button" class="btn-primary" onclick="orderBottle('zx')">Order ZX</button>
+            </div>
+          </div>
+          <div class="bottle-frame">
+            <img src="zavix-zx.jpg" alt="ZAVIX ZX" loading="lazy" />
+            <div class="bottle-badge"><span>ZAVIX ZX</span><span>350 EGP</span></div>
+          </div>
+        </article>
+
+        <article class="stage" id="stage1">
+          <div class="stage-copy">
+            <div class="stage-tag">Men's Eau de Parfum · 50 ml</div>
+            <h3 class="stage-title">ZAVIX M</h3>
+            <p class="stage-desc">Crisp, high-diffusion fragrance that lingers effortlessly on fabric and skin.</p>
+            <div class="stage-price">250 EGP</div>
+            <div class="stage-actions">
+              <button type="button" class="btn-primary" onclick="orderBottle('m')">Order M</button>
+            </div>
+          </div>
+          <div class="bottle-frame">
+            <img src="zavix-m.jpg" alt="ZAVIX M" loading="lazy" />
+            <div class="bottle-badge"><span>ZAVIX M</span><span>250 EGP</span></div>
+          </div>
+        </article>
+
+        <article class="stage" id="stage2">
+          <div class="stage-copy">
+            <div class="stage-tag">Men's Eau de Parfum · 50 ml</div>
+            <h3 class="stage-title">ZAVIX K</h3>
+            <p class="stage-desc">Bold, radiant sillage for an unforgettable day-to-night presence.</p>
+            <div class="stage-price">250 EGP</div>
+            <div class="stage-actions">
+              <button type="button" class="btn-primary" onclick="orderBottle('k')">Order K</button>
+            </div>
+          </div>
+          <div class="bottle-frame">
+            <img src="zavix-k.jpg" alt="ZAVIX K" loading="lazy" />
+            <div class="bottle-badge"><span>ZAVIX K</span><span>250 EGP</span></div>
+          </div>
+        </article>
+
+        <article class="stage" id="stage3">
+          <div class="stage-copy">
+            <div class="stage-tag">Men's Eau de Parfum · 50 ml</div>
+            <h3 class="stage-title">ZAVIX A</h3>
+            <p class="stage-desc">Sharp, modern projection balancing bright freshness for everyday wear.</p>
+            <div class="stage-price">300 EGP</div>
+            <div class="stage-actions">
+              <button type="button" class="btn-primary" onclick="orderBottle('a')">Order A</button>
+            </div>
+          </div>
+          <div class="bottle-frame">
+            <img src="zavix-a.jpg" alt="ZAVIX A" loading="lazy" />
+            <div class="bottle-badge"><span>ZAVIX A</span><span>300 EGP</span></div>
+          </div>
+        </article>
+
+        <article class="stage" id="stage4">
+          <div class="stage-copy">
+            <div class="stage-tag">Men's Eau de Parfum · 50 ml</div>
+            <h3 class="stage-title">ZAVIX L</h3>
+            <p class="stage-desc">Smooth, enveloping signature scent crafted for evening depth and a refined aura.</p>
+            <div class="stage-price">300 EGP</div>
+            <div class="stage-actions">
+              <button type="button" class="btn-primary" onclick="orderBottle('l')">Order L</button>
+            </div>
+          </div>
+          <div class="bottle-frame">
+            <img src="zavix-l.jpg" alt="ZAVIX L" loading="lazy" />
+            <div class="bottle-badge"><span>ZAVIX L</span><span>300 EGP</span></div>
+          </div>
+        </article>
+      </div>
+
+      <h2 class="collection-heading" id="womenSection">Women Collection</h2>
+      <div class="stages-grid">
+        <article class="stage" id="stage5">
+          <div class="stage-copy">
+            <div class="stage-tag">Women's Eau de Parfum · 50 ml</div>
+            <h3 class="stage-title">ZAVIX XZ</h3>
+            <div class="stage-actions">
+              <button type="button" class="btn-primary" onclick="orderBottle('xz')">Order XZ</button>
+            </div>
+          </div>
+          <div class="bottle-frame">
+            <img src="zavix-xz.jpg" alt="ZAVIX XZ" loading="lazy" />
+            <div class="bottle-badge"><span>ZAVIX XZ</span><span>50 ml</span></div>
+          </div>
+        </article>
+
+        <article class="stage" id="stage6">
+          <div class="stage-copy">
+            <div class="stage-tag">Women's Eau de Parfum · 50 ml</div>
+            <h3 class="stage-title">ZAVIX G</h3>
+            <div class="stage-actions">
+              <button type="button" class="btn-primary" onclick="orderBottle('g')">Order G</button>
+            </div>
+          </div>
+          <div class="bottle-frame">
+            <img src="zavix-g.jpg" alt="ZAVIX G" loading="lazy" />
+            <div class="bottle-badge"><span>ZAVIX G</span><span>50 ml</span></div>
+          </div>
+        </article>
+
+        <article class="stage" id="stage7">
+          <div class="stage-copy">
+            <div class="stage-tag">Women's Eau de Parfum · 50 ml</div>
+            <h3 class="stage-title">ZAVIX H</h3>
+            <div class="stage-actions">
+              <button type="button" class="btn-primary" onclick="orderBottle('h')">Order H</button>
+            </div>
+          </div>
+          <div class="bottle-frame">
+            <img src="zavix-h.jpg" alt="ZAVIX H" loading="lazy" />
+            <div class="bottle-badge"><span>ZAVIX H</span><span>50 ml</span></div>
+          </div>
+        </article>
+
+        <article class="stage" id="stage8">
+          <div class="stage-copy">
+            <div class="stage-tag">Women's Eau de Parfum · 50 ml</div>
+            <h3 class="stage-title">ZAVIX W</h3>
+            <div class="stage-actions">
+              <button type="button" class="btn-primary" onclick="orderBottle('w')">Order W</button>
+            </div>
+          </div>
+          <div class="bottle-frame">
+            <img src="zavix-w.jpg" alt="ZAVIX W" loading="lazy" />
+            <div class="bottle-badge"><span>ZAVIX W</span><span>50 ml</span></div>
+          </div>
+        </article>
+
+        <article class="stage" id="stage9">
+          <div class="stage-copy">
+            <div class="stage-tag">Women's Eau de Parfum · 50 ml</div>
+            <h3 class="stage-title">ZAVIX Q</h3>
+            <div class="stage-actions">
+              <button type="button" class="btn-primary" onclick="orderBottle('q')">Order Q</button>
+            </div>
+          </div>
+          <div class="bottle-frame">
+            <img src="zavix-q.jpg" alt="ZAVIX Q" loading="lazy" />
+            <div class="bottle-badge"><span>ZAVIX Q</span><span>50 ml</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="more-scents-section" id="moreScentsSection">
+    <div class="more-scents-inner">
+      <div class="section-top">
+        <div>
+          <div class="section-kicker">أرشيف زافيكس · سعة 50 مل</div>
+          <h2 class="section-title">عطور إضافية ومكسات</h2>
+        </div>
+        <button type="button" class="btn-primary" onclick="openDrawer()">فتح السلة</button>
+      </div>
+
+      <div class="mix-box">
+        <h3 class="mix-title">اعمل المكس بتاعك (دمج عطرين)</h3>
+        <p class="mix-sub">اختار عطرين من القائمة عشان يتركبوا مع بعض في زجاجة 50 مل، وهنبلغك بالسعر على واتساب.</p>
+        <div class="mix-grid">
+          <div class="mix-field">
+            <label for="mixScent1">العطر الأول</label>
+            <select id="mixScent1"></select>
+          </div>
+          <div class="mix-field">
+            <label for="mixScent2">العطر الثاني</label>
+            <select id="mixScent2"></select>
+          </div>
+          <div class="mix-field">
+            <label for="mixNote">ملاحظة النسب (اختياري)</label>
+            <input type="text" id="mixNote" placeholder="مثال: 60% خمرة / 40% سوفاج" />
+          </div>
+          <div class="mix-field">
+            <button type="button" class="mix-btn" onclick="addCustomMix()">أضف المكس للسلة</button>
+          </div>
+        </div>
+        <div class="mix-hint" id="mixHint"></div>
+      </div>
+
+      <input
+        type="search"
+        id="catalogSearch"
+        class="catalog-search"
+        placeholder="ابحث عن سوفاج، خمرة، سترونجر وذ يو، أسد، جود جيرل..."
+        oninput="renderCatalog()"
+      />
+
+      <div class="filter-row" id="filterRow">
+        <button type="button" class="filter-chip active" data-group="الكل" onclick="setGroup('الكل', this)">الكل</button>
+        <button type="button" class="filter-chip" data-group="سويت وعنبر" onclick="setGroup('سويت وعنبر', this)">سويت وعنبر</button>
+        <button type="button" class="filter-chip" data-group="فريش وخشبي" onclick="setGroup('فريش وخشبي', this)">فريش وخشبي</button>
+        <button type="button" class="filter-chip" data-group="عود وتوابل" onclick="setGroup('عود وتوابل', this)">عود وتوابل</button>
+        <button type="button" class="filter-chip" data-group="حريمي" onclick="setGroup('حريمي', this)">حريمي</button>
+        <button type="button" class="filter-chip" data-group="إصدارات زافيكس" onclick="setGroup('إصدارات زافيكس', this)">إصدارات زافيكس</button>
+      </div>
+
+      <div class="scents-grid" id="scentsGrid"></div>
+    </div>
+  </section>
+
+  <div class="drawer" id="drawer" onclick="if(event.target===this)closeDrawer()">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;letter-spacing:.2em;text-transform:uppercase;font-weight:500;">Your Order</h3>
+        <button type="button" onclick="closeDrawer()" style="background:none;border:1px solid rgba(255,255,255,.35);color:#fff;padding:6px 12px;cursor:pointer;border-radius:8px;">✕</button>
+      </div>
+      <div id="bagItems" style="margin-top:14px;"></div>
+      <div class="vf-box">
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.7;">Vodafone Cash</div>
+        <div style="font-size:20px;font-weight:700;letter-spacing:.08em;">01108954344</div>
+      </div>
+      <form id="orderForm">
+        <select id="payment">
+          <option value="Vodafone Cash">Vodafone Cash (01108954344)</option>
+          <option value="Cash on Delivery">Cash on Delivery</option>
+        </select>
+        <input id="transferRef" type="text" placeholder="Vodafone Cash sender / ref (optional)" />
+        <label style="display:block;font-size:12px;opacity:.75;margin-bottom:12px;">
+          Receipt screenshot (attach in WhatsApp chat):
+          <input id="receiptFile" type="file" accept="image/*" style="margin-top:6px;padding:8px;" />
+        </label>
+        <input id="name" type="text" required placeholder="Full Name" />
+        <input id="phone" type="tel" required placeholder="Phone / WhatsApp" />
+        <textarea id="address" rows="3" required placeholder="Delivery Address"></textarea>
+        <button class="submit-btn" type="submit">Send Order to WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 'zx', name: 'ZAVIX ZX', arName: 'زافيكس ZX', group: 'إصدارات زافيكس', size: '50 ml', price: 350 },
+      { id: 'm',  name: 'ZAVIX M',  arName: 'زافيكس M',  group: 'إصدارات زافيكس', size: '50 ml', price: 250 },
+      { id: 'k',  name: 'ZAVIX K',  arName: 'زافيكس K',  group: 'إصدارات زافيكس', size: '50 ml', price: 250 },
+      { id: 'a',  name: 'ZAVIX A',  arName: 'زافيكس A',  group: 'إصدارات زافيكس', size: '50 ml', price: 300 },
+      { id: 'l',  name: 'ZAVIX L',  arName: 'زافيكس L',  group: 'إصدارات زافيكس', size: '50 ml', price: 300 },
+
+      { id: 'xz', name: 'ZAVIX XZ', arName: 'زافيكس XZ (حريمي)', group: 'حريمي', size: '50 ml', price: null },
+      { id: 'g',  name: 'ZAVIX G',  arName: 'زافيكس G (حريمي)',  group: 'حريمي', size: '50 ml', price: null },
+      { id: 'h',  name: 'ZAVIX H',  arName: 'زافيكس H (حريمي)',  group: 'حريمي', size: '50 ml', price: null },
+      { id: 'w',  name: 'ZAVIX W',  arName: 'زافيكس W (حريمي)',  group: 'حريمي', size: '50 ml', price: null },
+      { id: 'q',  name: 'ZAVIX Q',  arName: 'زافيكس Q (حريمي)',  group: 'حريمي', size: '50 ml', price: null },
+
+      { id: 'r',  name: 'ZAVIX R',  arName: 'زافيكس R',          group: 'إصدارات زافيكس', size: '50 ml', price: null },
+
+      { id: 'khamrah',   name: 'Khamrah (Lattafa)',    arName: 'خمرة (لطافة)',      group: 'سويت وعنبر', size: '50 ml', price: null },
+      { id: 'khamrahq',  name: 'Khamrah Qahwa',        arName: 'خمرة قهوة (لطافة)', group: 'سويت وعنبر', size: '50 ml', price: null },
+      { id: 'asad',      name: 'Asad (Lattafa)',       arName: 'أسد (لطافة)',       group: 'سويت وعنبر', size: '50 ml', price: null },
+      { id: 'swy',       name: 'Stronger With You',    arName: 'سترونجر وذ يو',     group: 'سويت وعنبر', size: '50 ml', price: null },
+      { id: 'eros',      name: 'Eros (Versace)',       arName: 'إيروس (فرزاتشي)',   group: 'سويت وعنبر', size: '50 ml', price: null },
+      { id: 'scandal',   name: 'Scandal Pour Homme',   arName: 'سكاندال بور أوم',   group: 'سويت وعنبر', size: '50 ml', price: null },
+      { id: 'ultramale', name: 'Ultra Male (JPG)',     arName: 'ألترا ميل',         group: 'سويت وعنبر', size: '50 ml', price: null },
+      { id: 'lemaleelx', name: 'Le Male Elixir (JPG)', arName: 'لو مال إلكسير',     group: 'سويت وعنبر', size: '50 ml', price: null },
+      { id: '1million',  name: '1 Million Elixir',     arName: 'وان مليون إلكسير',  group: 'سويت وعنبر', size: '50 ml', price: null },
+      { id: 'baccarat',  name: 'Baccarat Rouge 540',   arName: 'باكارات روج 540',   group: 'سويت وعنبر', size: '50 ml', price: null },
+
+      { id: 'blackopium', name: 'Black Opium (YSL)',   arName: 'بلاك أوبيوم',       group: 'حريمي', size: '50 ml', price: null },
+      { id: 'goodgirl',   name: 'Good Girl (CH)',      arName: 'جود جيرل',          group: 'حريمي', size: '50 ml', price: null },
+      { id: 'libreint',   name: 'Libre Intense (YSL)', arName: 'ليبر إنتنس',        group: 'حريمي', size: '50 ml', price: null },
+      { id: 'lavieest',   name: 'La Vie Est Belle',    arName: 'لا في إيه بيل',     group: 'حريمي', size: '50 ml', price: null },
+      { id: 'yara',       name: 'Yara (Lattafa)',      arName: 'يارا (لطافة)',      group: 'حريمي', size: '50 ml', price: null },
+      { id: 'si',         name: 'Sì (Armani)',         arName: 'سي (أرماني)',       group: 'حريمي', size: '50 ml', price: null },
+      { id: 'cocomad',    name: 'Coco Mademoiselle',   arName: 'كوكو مادموزيل',     group: 'حريمي', size: '50 ml', price: null },
+
+      { id: 'sauvage',     name: 'Sauvage (Dior)',        arName: 'سوفاج (ديور)',        group: 'فريش وخشبي', size: '50 ml', price: null },
+      { id: 'bdc',         name: 'Bleu de Chanel',        arName: 'بلو دو شانيل',        group: 'فريش وخشبي', size: '50 ml', price: null },
+      { id: 'aventus',     name: 'Aventus (Creed)',       arName: 'أفينتوس (كريد)',       group: 'فريش وخشبي', size: '50 ml', price: null },
+      { id: 'imagination', name: 'Imagination (LV)',      arName: 'إيماجينيشن',          group: 'فريش وخشبي', size: '50 ml', price: null },
+      { id: 'acqua',       name: 'Acqua di Gio Prof.',    arName: 'أكوا دي جيو بروفومو', group: 'فريش وخشبي', size: '50 ml', price: null },
+      { id: 'hacivat',     name: 'Hacivat (Nishane)',     arName: 'هاسيفات (نيشان)',      group: 'فريش وخشبي', size: '50 ml', price: null },
+      { id: 'dylanblue',   name: 'Dylan Blue (Versace)',  arName: 'ديلان بلو (فرزاتشي)', group: 'فريش وخشبي', size: '50 ml', price: null },
+      { id: 'invictus',    name: 'Invictus (Paco)',       arName: 'إنفيكتوس',            group: 'فريش وخشبي', size: '50 ml', price: null },
+      { id: 'coolwater',   name: 'Cool Water (Davidoff)', arName: 'كول ووتر',            group: 'فريش وخشبي', size: '50 ml', price: null },
+      { id: 'ysly',        name: 'Y EDP (YSL)',           arName: 'واي (إيف سان لوران)', group: 'فريش وخشبي', size: '50 ml', price: null },
+      { id: 'terredh',     name: 'Terre d’Hermès',        arName: 'تير دي هيرمس',        group: 'فريش وخشبي', size: '50 ml', price: null },
+      { id: 'explorer',    name: 'Montblanc Explorer',    arName: 'مونت بلانك إكسبلورر', group: 'فريش وخشبي', size: '50 ml', price: null },
+      { id: 'badboy',      name: 'Bad Boy (CH)',          arName: 'باد بوي',             group: 'فريش وخشبي', size: '50 ml', price: null },
+      { id: 'guesssed',    name: 'Guess Seductive',       arName: 'جيس سيدكتيف',         group: 'فريش وخشبي', size: '50 ml', price: null },
+
+      { id: 'ombrew',      name: 'Ombré Leather',         arName: 'أومبري ليذر',         group: 'عود وتوابل', size: '50 ml', price: null },
+      { id: 'oudwood',     name: 'Oud Wood (Tom Ford)',   arName: 'عود وود (توم فورد)',   group: 'عود وتوابل', size: '50 ml', price: null },
+      { id: 'layton',      name: 'Layton (Parfums)',      arName: 'لايتون',              group: 'عود وتوابل', size: '50 ml', price: null },
+      { id: 'spicebomb',   name: 'Spicebomb Extreme',     arName: 'سبايس بومب إكستريم',  group: 'عود وتوابل', size: '50 ml', price: null },
+      { id: 'ameeroud',    name: 'Ameer Al Oudh Intense', arName: 'أمير العود إنتنس',    group: 'عود وتوابل', size: '50 ml', price: null },
+      { id: 'oudmood',     name: 'Oud Mood (Lattafa)',    arName: 'عود مود (لطافة)',     group: 'عود وتوابل', size: '50 ml', price: null },
+      { id: 'blackafgano', name: 'Black Afgano',          arName: 'بلاك أفغانو',         group: 'عود وتوابل', size: '50 ml', price: null },
+      { id: 'shaghafoud',  name: 'Shaghaf Oud',           arName: 'شغف عود',             group: 'عود وتوابل', size: '50 ml', price: null },
+      { id: 'tobaccovan',  name: 'Tobacco Vanille',       arName: 'توباكو فانيلا',       group: 'عود وتوابل', size: '50 ml', price: null },
+      { id: 'intensecafe', name: 'Intense Cafe (Montal)', arName: 'إنتنس كافيه',         group: 'عود وتوابل', size: '50 ml', price: null }
+    ];
+
+    const customMixes = [];
+    const cart = {};
+    let activeGroup = 'الكل';
+
+    function populateMixSelects() {
+      const s1 = document.getElementById('mixScent1');
+      const s2 = document.getElementById('mixScent2');
+      const options = PRODUCTS.map(p => `<option value="${p.id}">${p.arName} — ${p.name}</option>`).join('');
+      s1.innerHTML = options;
+      s2.innerHTML = options;
+      s1.value = 'khamrah';
+      s2.value = 'sauvage';
+    }
+    populateMixSelects();
+
+    function addCustomMix() {
+      const id1 = document.getElementById('mixScent1').value;
+      const id2 = document.getElementById('mixScent2').value;
+      const hint = document.getElementById('mixHint');
+      if (id1 === id2) {
+        hint.textContent = 'اختار عطرين مختلفين عشان تعمل مكس.';
+        return;
+      }
+      hint.textContent = '';
+      const p1 = PRODUCTS.find(p => p.id === id1);
+      const p2 = PRODUCTS.find(p => p.id === id2);
+      const note = document.getElementById('mixNote').value.trim();
+      const mixId = `mix_${id1}_${id2}_${note || 'std'}`;
+
+      if (!customMixes.some(m => m.id === mixId)) {
+        customMixes.push({
+          id: mixId,
+          name: `Mix: ${p1.name} + ${p2.name}${note ? ` (${note})` : ''}`,
+          arName: `مكس: ${p1.arName} + ${p2.arName}${note ? ` (${note})` : ''}`,
+          size: '50 ml',
+          price: null
+        });
+      }
+      cart[mixId] = (cart[mixId] || 0) + 1;
+      openDrawer();
+    }
+
+    function findItem(id) {
+      return PRODUCTS.find(p => p.id === id) || customMixes.find(m => m.id === id);
+    }
+
+    function setGroup(group, btn) {
+      activeGroup = group;
+      document.querySelectorAll('.filter-chip').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById('catalogSearch').value || '').trim().toLowerCase();
+      const listProducts = PRODUCTS.filter(p => p.price == null);
+      const filtered = listProducts.filter(p => {
+        const matchGroup = activeGroup === 'الكل' || p.group === activeGroup;
+        const matchQuery = !q ||
+          p.arName.toLowerCase().includes(q) ||
+          p.name.toLowerCase().includes(q);
+        return matchGroup && matchQuery;
+      });
+      document.getElementById('scentsGrid').innerHTML = filtered.map(p => `
+        <article class="scent-card">
+          <div>
+            <div class="scent-group">${p.group} · 50 مل</div>
+            <h3 class="scent-name">${p.arName}</h3>
+            <div class="scent-sub">${p.name}</div>
+          </div>
+          <div class="scent-foot">
+            <button type="button" class="scent-add" onclick="orderBottle('${p.id}')">أضف</button>
+          </div>
+        </article>
+      `).join('') || `<p style="opacity:.75;">لا توجد عطور مطابقة للبحث.</p>`;
+    }
+    renderCatalog();
+
+    function openDrawer() {
+      document.getElementById('drawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      renderBag();
+    }
+    function closeDrawer() {
+      document.getElementById('drawer').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function orderBottle(id) { cart[id] = (cart[id] || 0) + 1; openDrawer(); }
+    function chg(id, d) { cart[id] = Math.max(0, (cart[id] || 0) + d); renderBag(); }
+
+    function renderBag() {
+      let total = 0, count = 0, hasPriceOnInquiry = false;
+      const ids = Object.keys(cart).filter(id => (cart[id] || 0) > 0);
+      const rows = ids.map(id => {
+        const p = findItem(id);
+        if (!p) return '';
+        const q = cart[id];
+        count += q;
+        const isInquiry = p.price == null;
+        if (isInquiry) hasPriceOnInquiry = true;
+        else total += p.price * q;
+        const meta = isInquiry ? `${p.size} · Price on inquiry` : `${p.size} · ${p.price} EGP`;
+        return `
+          <div class="line">
+            <div><strong>${p.name}</strong><div style="opacity:.7;font-size:12px;">${meta}</div></div>
+            <div class="qty">
+              <button type="button" onclick="chg('${p.id}',-1)">-</button>
+              <span>${q}</span>
+              <button type="button" onclick="chg('${p.id}',1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      const emptyNote = `<div style="opacity:.7;font-size:13px;padding:12px 0;">Bag is empty. Pick a scent from SHOP or MORE SCENTS.</div>`;
+      const totalText = total > 0 && hasPriceOnInquiry
+        ? `${total} EGP + inquiry`
+        : total > 0
+          ? `${total} EGP`
+          : hasPriceOnInquiry
+            ? 'Price on inquiry'
+            : '0 EGP';
+      document.getElementById('bagItems').innerHTML =
+        (rows || emptyNote) +
+        `<div class="line" style="font-weight:700;font-size:16px;"><span>Total</span><span>${totalText}</span></div>`;
+      document.getElementById('bagBtn').textContent = `${count} BAG`;
+    }
+    renderBag();
+
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ids = Object.keys(cart).filter(id => (cart[id] || 0) > 0);
+      const items = ids.map(findItem).filter(Boolean);
+      if (!items.length) return;
+      const total = items.reduce((s, p) => s + (p.price != null ? p.price * cart[p.id] : 0), 0);
+      const hasInquiry = items.some(p => p.price == null);
+      const payment = document.getElementById('payment').value;
+      const ref = document.getElementById('transferRef').value.trim();
+      const receipt = document.getElementById('receiptFile').files[0]?.name || '';
+      const totalLine = total > 0 && hasInquiry
+        ? `Total: ${total} EGP + inquiry items (price on WhatsApp)`
+        : total > 0
+          ? `Total: ${total} EGP`
+          : 'Total: Price on inquiry (confirm on WhatsApp)';
+      const msg = [
+        'ZAVIX — New Perfume Order',
+        ...items.map(p => p.price != null
+          ? `- ${p.name} (${p.size}) x${cart[p.id]} = ${p.price * cart[p.id]} EGP`
+          : `- ${p.name} (${p.size}) x${cart[p.id]} = Price on inquiry`),
+        totalLine,
+        `Payment: ${payment}`,
+        payment.startsWith('Vodafone Cash') ? 'Vodafone Cash: 01108954344' : '',
+        ref ? `Transfer Ref: ${ref}` : '',
+        receipt ? `Receipt: ${receipt} (attach in chat)` : '',
+        `Name: ${document.getElementById('name').value}`,
+        `Phone: ${document.getElementById('phone').value}`,
+        `Address: ${document.getElementById('address').value}`
+      ].filter(Boolean).join('\n');
+      window.open(`https://wa.me/201108954344?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
